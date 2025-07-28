@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BeemBeem helps regular people buy and run small businesses with AI-powered automation and creative financing. Join the movement to own real businesses, not just dream about them.">
+    <meta name="theme-color" content="#f97316">
+    <title>BeemBeem - Your AI Friend for Small Business Ownership</title>
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="BeemBeem - Your AI Friend for Small Business Ownership">
+    <meta property="og:description" content="I help regular people buy and run small businesses without the usual nightmare. AI-powered automation meets creative financing.">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="BeemBeem - Your AI Friend for Small Business Ownership">
+    <meta property="twitter:description" content="I help regular people buy and run small businesses without the usual nightmare. AI-powered automation meets creative financing.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/public/img/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/public/img/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/public/img/apple-touch-icon.png">
+    <link rel="manifest" href="/public/site.webmanifest">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* BeemBeem Color System */
+            --beam-yellow: #fbbf24;
+            --beam-orange: #fb923c;
+            --beam-pink: #f472b6;
+            --beam-purple: #c084fc;
+            --beam-indigo: #818cf8;
+            
+            /* Semantic Colors */
+            --primary: var(--beam-orange);
+            --secondary: var(--beam-purple);
+            --accent: var(--beam-pink);
+            --dark: #18181b;
+            --light: #fafafa;
+            --gray-600: #52525b;
+            --gray-400: #a1a1aa;
+            --white: #ffffff;
+            
+            /* Spacing System */
+            --space-xs: 0.5rem;
+            --space-sm: 1rem;
+            --space-md: 1.5rem;
+            --space-lg: 2rem;
+            --space-xl: 3rem;
+            --space-2xl: 4rem;
+            --space-3xl: 6rem;
+            
+            /* Typography Scale */
+            --text-xs: 0.875rem;
+            --text-sm: 1rem;
+            --text-base: 1.125rem;
+            --text-lg: 1.25rem;
+            --text-xl: 1.5rem;
+            --text-2xl: 2rem;
+            --text-3xl: 2.5rem;
+            --text-4xl: 3rem;
+            --text-5xl: 3.5rem;
+            
+            /* Kawaii touches */
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+            --radius-full: 9999px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: var(--light);
+            font-size: var(--text-base);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        /* Global Link Styles */
+        a {
+            color: var(--beam-purple);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            border-bottom: 1px solid transparent;
+        }
+        
+        a:hover {
+            color: var(--beam-orange);
+            border-bottom-color: var(--beam-orange);
+        }
+        
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 var(--space-lg);
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 65vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(
+                135deg,
+                var(--beam-yellow) 0%,
+                var(--beam-orange) 20%,
+                var(--beam-pink) 50%,
+                var(--beam-purple) 80%,
+                var(--beam-indigo) 100%
+            );
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255,255,255,0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255,255,255,0.2) 0%, transparent 50%);
+            mix-blend-mode: overlay;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: var(--space-lg) 0;
+        }
+        
+        .beembeem-hero {
+            width: 320px;
+            height: 320px;
+            margin: 0 auto var(--space-lg);
+            filter: drop-shadow(0 20px 40px rgba(0,0,0,0.15));
+            object-fit: contain;
+        }
+        
+        h1 {
+            font-size: clamp(var(--text-3xl), 5vw, var(--text-5xl));
+            margin-bottom: var(--space-xs);
+            font-weight: 800;
+            color: white;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            letter-spacing: -0.02em;
+        }
+        
+        .hero p {
+            font-size: clamp(var(--text-lg), 2.5vw, var(--text-xl));
+            margin-bottom: var(--space-lg);
+            color: rgba(255,255,255,0.95);
+            font-weight: 500;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.5;
+        }
+        
+        /* Email Signup */
+        .signup-form {
+            display: flex;
+            gap: var(--space-sm);
+            max-width: 480px;
+            margin: 0 auto;
+        }
+        
+        .signup-form input {
+            flex: 1;
+            padding: 16px 24px;
+            border: none;
+            border-radius: var(--radius-full);
+            font-size: var(--text-base);
+            background: rgba(255,255,255,0.95);
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .signup-form input:focus {
+            outline: none;
+            background: white;
+            box-shadow: 0 0 0 3px var(--beam-orange);
+        }
+        
+        .signup-form input::placeholder {
+            color: var(--gray-400);
+        }
+        
+        .signup-form button {
+            padding: 16px 32px;
+            border: none;
+            border-radius: var(--radius-full);
+            background: var(--dark);
+            color: white;
+            font-size: var(--text-base);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+        
+        .signup-form button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            background: #27272a;
+        }
+        
+        .signup-form button:active {
+            transform: translateY(0);
+        }
+        
+        /* Content Sections */
+        section {
+            padding: var(--space-2xl) 0;
+            position: relative;
+        }
+        
+        h2 {
+            font-size: clamp(var(--text-2xl), 4vw, var(--text-4xl));
+            margin-bottom: var(--space-lg);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            color: var(--dark);
+        }
+        
+        /* Real Talk Section */
+        .real-talk {
+            background: var(--light);
+            text-align: center;
+            position: relative;
+        }
+        
+        .real-talk p {
+            font-size: clamp(var(--text-base), 2vw, var(--text-lg));
+            max-width: 720px;
+            margin: 0 auto var(--space-sm);
+            color: var(--gray-600);
+            font-weight: 400;
+            line-height: 1.7;
+        }
+        
+        .real-talk p:last-child {
+            margin-bottom: 0;
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, var(--beam-orange), var(--beam-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 600;
+        }
+        
+        /* Features */
+        .features {
+            background: white;
+        }
+        
+        .features h2 {
+            text-align: center;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-md);
+            margin-top: var(--space-lg);
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        @media (max-width: 768px) {
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .feature {
+            background: white;
+            padding: var(--space-lg);
+            border-radius: var(--radius-lg);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04), 0 8px 16px rgba(0,0,0,0.06);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .feature:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08), 0 16px 32px rgba(0,0,0,0.12);
+            border-color: var(--beam-orange);
+        }
+        
+        .feature-icon {
+            font-size: var(--text-2xl);
+            margin-bottom: var(--space-sm);
+        }
+        
+        .feature h3 {
+            font-size: var(--text-xl);
+            margin-bottom: var(--space-sm);
+            font-weight: 700;
+            color: var(--dark);
+        }
+        
+        .feature p {
+            color: var(--gray-600);
+            line-height: 1.7;
+            font-size: var(--text-base);
+        }
+        
+        /* Why Section */
+        .why {
+            background: white;
+            text-align: center;
+            padding: var(--space-2xl) 0;
+        }
+        
+        .why-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .why p {
+            font-size: clamp(var(--text-base), 2vw, var(--text-lg));
+            color: var(--gray-600);
+            line-height: 1.8;
+            margin-bottom: var(--space-lg);
+        }
+        
+        .why p:last-child {
+            margin-bottom: 0;
+        }
+        
+        /* The Numbers Section */
+        .numbers {
+            background: var(--light);
+            padding: var(--space-2xl) 0;
+        }
+        
+        .numbers h2 {
+            text-align: center;
+            margin-bottom: var(--space-xl);
+        }
+        
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-lg);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .stat {
+            text-align: center;
+            padding: var(--space-lg);
+            background: white;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            transition: transform 0.2s ease;
+        }
+        
+        .stat:hover {
+            transform: translateY(-2px);
+        }
+        
+        .stat-number {
+            font-size: var(--text-3xl);
+            font-weight: 800;
+            color: var(--beam-orange);
+            margin-bottom: var(--space-xs);
+        }
+        
+        .stat-label {
+            font-size: var(--text-sm);
+            color: var(--gray-600);
+            line-height: 1.5;
+        }
+        
+        .stat-label a {
+            color: var(--beam-purple);
+            border-bottom: none;
+            font-weight: 400;
+        }
+        
+        .stat-label a:hover {
+            color: var(--beam-orange);
+            text-decoration: underline;
+        }
+        
+        /* Final CTA */
+        .final-cta {
+            background: linear-gradient(135deg, var(--beam-purple) 0%, var(--beam-indigo) 100%);
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            padding: var(--space-2xl) 0 var(--space-xl);
+        }
+        
+        .final-cta::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M20 20c0-5.5-4.5-10-10-10s-10 4.5-10 10 4.5 10 10 10 10-4.5 10-10zm10 0c0-5.5-4.5-10-10-10s-10 4.5-10 10 4.5 10 10 10 10-4.5 10-10z'/%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        .final-cta .container {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .final-cta h2 {
+            color: white;
+            margin-bottom: var(--space-lg);
+        }
+        
+        .beembeem-footer {
+            width: 200px;
+            height: 200px;
+            margin: var(--space-lg) auto 0;
+            filter: drop-shadow(0 15px 30px rgba(0,0,0,0.2));
+            transition: transform 0.3s ease;
+            object-fit: contain;
+        }
+        
+        .beembeem-footer:hover {
+            transform: scale(1.05) rotate(5deg);
+        }
+        
+        .beembeem-divider {
+            display: block;
+            width: 160px;
+            height: 160px;
+            margin: 0 auto var(--space-lg);
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.1));
+            animation: gentle-float 3s ease-in-out infinite;
+            object-fit: contain;
+        }
+        
+        @keyframes gentle-float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        
+        /* Success Message */
+        .success-message {
+            position: fixed;
+            bottom: var(--space-lg);
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--beam-purple);
+            color: white;
+            padding: var(--space-sm) var(--space-lg);
+            border-radius: var(--radius-full);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            font-weight: 500;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .success-message.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+        
+        /* Loading State */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .container {
+                padding: 0 var(--space-md);
+            }
+            
+            .stat-grid {
+                gap: var(--space-md);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            :root {
+                --text-base: 1rem;
+                --text-lg: 1.125rem;
+                --text-xl: 1.25rem;
+                --text-2xl: 1.5rem;
+                --text-3xl: 2rem;
+                --text-4xl: 2.5rem;
+                --text-5xl: 3rem;
+            }
+            
+            .signup-form {
+                flex-direction: column;
+                max-width: 100%;
+                gap: var(--space-sm);
+            }
+            
+            .signup-form input {
+                padding: 16px 24px;
+                font-size: 16px; /* Prevents zoom on iOS */
+                width: 100%;
+            }
+            
+            .signup-form button {
+                width: 100%;
+                padding: 16px 24px;
+            }
+            
+            section {
+                padding: var(--space-2xl) 0;
+            }
+            
+            .beembeem-hero {
+                width: 240px;
+                height: 240px;
+            }
+            
+            .hero {
+                min-height: calc(100vh - 60px);
+            }
+            
+            .stat-grid {
+                grid-template-columns: 1fr;
+                gap: var(--space-md);
+            }
+            
+            .stat {
+                padding: var(--space-md);
+            }
+            
+            .feature {
+                padding: var(--space-lg);
+            }
+            
+            h2 {
+                margin-bottom: var(--space-lg);
+            }
+            
+            .why p, .real-talk p {
+                font-size: var(--text-base);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 var(--space-sm);
+            }
+            
+            .hero-content {
+                padding: var(--space-lg) 0;
+            }
+            
+            .beembeem-hero {
+                width: 200px;
+                height: 200px;
+                margin-bottom: var(--space-lg);
+            }
+            
+            .beembeem-footer {
+                width: 160px;
+                height: 160px;
+            }
+            
+            section {
+                padding: var(--space-xl) 0;
+            }
+            
+            .feature-grid {
+                gap: var(--space-md);
+            }
+        }
+        
+        /* Accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+        
+        /* Focus Styles */
+        *:focus-visible {
+            outline: 2px solid var(--beam-orange);
+            outline-offset: 2px;
+        }
+        
+    </style>
+</head>
+<body>
+    <!-- Structured Data for SEO -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "BeemBeem",
+        "description": "AI-powered platform helping regular people buy and run small businesses with automation and creative financing",
+        "url": "https://beembeem.com",
+        "logo": "https://beembeem.com/public/img/beembeem_orb.png",
+        "sameAs": [
+            "https://x.com/im_BeemBeem",
+            "https://instagram.com/hi_beembeem"
+        ],
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "email": "hello@beembeem.com",
+            "contactType": "customer support"
+        }
+    }
+    </script>
+    <!-- Hero Section -->
+    <section class="hero" role="banner">
+        <div class="container">
+            <div class="hero-content">
+                <img src="public/img/beembeem_hi.png" alt="BeemBeem waving hello" class="beembeem-hero" width="220" height="220">
+                <h1>Hi, I'm BeemBeem</h1>
+                <p>I make optimizing and buying a small business as easy as getting a job</p>
+                
+                <form class="signup-form" onsubmit="handleSignup(event)" aria-label="Get early access">
+                    <input type="email" placeholder="Enter your email" required aria-label="Email address">
+                    <button type="submit">
+                        <span class="button-text">Join the movement</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Real Talk Section -->
+    <main id="main-content">
+    <section class="real-talk" aria-labelledby="real-talk-heading">
+        <div class="container">
+            <h2 id="real-talk-heading">Here's the deal</h2>
+            <p>Half of all small business owners are retiring soon. They need buyers.</p>
+            <p><span class="highlight">You could be one,</span> even without a million bucks in the bank. The tools are here, both financial and technical, but the process is confusing and overwhelming. I make it easy, for everyone.</p>
+            <p><span class="highlight">I'm BeemBeem,</span> a small business AI assistant powered by <a href="https://beemflow.com" target="_blank">BeemFlow.</a> I help young professionals and aspiring entrepreneurs use the same tools that PE firms use, but for building wealth in <span class="highlight">your community.</span></p>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" aria-labelledby="features-heading">
+        <div class="container">
+            <img src="public/img/beembeem_orb.png" alt="BeemBeem orb" class="beembeem-divider" width="120" height="120">
+            <h2 id="features-heading">What I actually do</h2>
+            <div class="feature-grid">
+                <article class="feature">
+                    <div class="feature-icon">⚡</div>
+                    <h3>First, I fix their headaches</h3>
+                    <p>Invoice reminders, booking confirmations, inventory alerts. I automate the tedious stuff that eats 3+ hours daily. They see immediate value.</p>
+                </article>
+                <article class="feature">
+                    <div class="feature-icon">🤝</div>
+                    <h3>You build trust (and get paid)</h3>
+                    <p>By working with owners as their automation expert, you learn the business inside-out while earning consulting fees.</p>
+                </article>
+                <article class="feature">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Spot the perfect opportunity</h3>
+                    <p>After months of working together, you'll know which businesses are gems. When they're ready to retire, you're the obvious buyer.</p>
+                </article>
+                <article class="feature">
+                    <div class="feature-icon">💸</div>
+                    <h3>Buy it with creative financing</h3>
+                    <p>We help structure fair deals that work for everyone. Seller financing, cashflow-based financing, SBA, convertible notes, and beyond. Good, tried-and-true terms, not PE squeezes.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Section -->
+    <section class="why" aria-labelledby="why-heading">
+        <div class="container">
+            <div class="why-content">
+                <h2 id="why-heading">Why this matters now</h2>
+                <p>Our generation can't afford homes. We're terrified of AI taking our jobs.<br/>We watch tech oligarchs get richer while we get left behind.</p>
+                <p><span class="highlight">But here's what they don't want you to know:</span> The same financial tools and big companies and PE firms use to buy businesses? You can use them too. Creative financing, seller notes, SBA loans - these aren't secrets, they're just gatekept.</p>
+                <p>Forget saving for a house you'll never afford. Instead, buy a business with real cash flow. Anyone willing to work hard and learn can use these tools to become an owner. Not in 30 years. Now.</p>
+                <p>While everyone else is scared of AI, use it to build wealth in your community. Make a real impact. Own something that matters.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Numbers Section -->
+    <section class="numbers" aria-labelledby="numbers-heading">
+        <div class="container">
+            <h2 id="numbers-heading">Two waves are coming. Fast.</h2>
+            <p style="text-align: center; color: var(--gray-600); margin-bottom: var(--space-2xl); max-width: 700px; margin-left: auto; margin-right: auto;">
+                The AI wave threatens jobs. The silver tsunami means retiring owners need buyers - or PE firms gobble up everything.
+            </p>
+            <div class="stat-grid">
+                <div class="stat">
+                    <div class="stat-number">3M</div>
+                    <div class="stat-label">Businesses owned by people 55+ who need to retire<sup><a href="https://news.gallup.com/poll/657362/small-business-owners-lack-succession-plan.aspx" target="_blank" style="color: var(--beam-purple); text-decoration: none;">1</a></sup></div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">74%</div>
+                    <div class="stat-label">Of retiring owners plan to sell, but most don't know how to connect with buyers<sup><a href="https://news.gallup.com/poll/657362/small-business-owners-lack-succession-plan.aspx" target="_blank" style="color: var(--beam-purple); text-decoration: none;">1</a></sup></div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">70%</div>
+                    <div class="stat-label">Of businesses don't have a succession plan<sup><a href="https://www.teamshares.com/resources/succession-planning-statistics/" target="_blank" style="color: var(--beam-purple); text-decoration: none;">2</a></sup></div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">46%</div>
+                    <div class="stat-label">Of all US workers whose jobs disappear if these businesses die<sup><a href="https://www.teamshares.com/resources/succession-planning-statistics/" target="_blank" style="color: var(--beam-purple); text-decoration: none;">2</a></sup></div>
+                </div>
+            </div>
+            <p style="text-align: center; color: var(--gray-600); margin-top: var(--space-lg); font-size: var(--text-sm);">
+                <sup>1</sup> Gallup 2025 &nbsp;&nbsp; <sup>2</sup> Teamshares/SBA/Exit Planning Institute
+            </p>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta" aria-labelledby="cta-heading">
+        <div class="container">
+            <h2 id="cta-heading">Ready to make a difference?</h2>
+            <p style="color: rgba(255,255,255,0.9); font-size: var(--text-lg); margin-bottom: var(--space-xl);">We're still building, but the movement starts now.<br/>Regardless of your background or current skills, these opportunities are for everyone.<br/>Let's help each other connect the dots.</p>
+            
+            <form class="signup-form" onsubmit="handleSignup(event)" aria-label="Join early access">
+                <input type="email" placeholder="Your email" required aria-label="Email address">
+                <button type="submit">
+                    <span class="button-text">Let's go!</span>
+                </button>
+            </form>
+            
+            <img src="public/img/beembeem_orb.png" alt="BeemBeem" class="beembeem-footer" width="140" height="140">
+        </div>
+    </section>
+    </main>
+
+    <!-- Success Message -->
+    <div class="success-message" id="success-message" role="alert" aria-live="polite">
+        Welcome aboard! Check your email soon 🎉
+    </div>
+
+    <script>
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+        
+        function showError(form, message) {
+            const existingError = form.querySelector('.error-message');
+            if (existingError) {
+                existingError.remove();
+            }
+            
+            const error = document.createElement('div');
+            error.className = 'error-message';
+            error.textContent = message;
+            error.style.cssText = `
+                color: #dc2626;
+                font-size: 14px;
+                margin-top: 8px;
+                font-weight: 500;
+                text-align: center;
+                background: rgba(254, 226, 226, 0.9);
+                padding: 8px 16px;
+                border-radius: 999px;
+                animation: shake 0.3s ease;
+            `;
+            form.appendChild(error);
+            
+            setTimeout(() => error.remove(), 5000);
+        }
+        
+        function handleSignup(e) {
+            e.preventDefault();
+            
+            const form = e.target;
+            const emailInput = form.querySelector('input[type="email"]');
+            const email = emailInput.value.trim();
+            const button = form.querySelector('button');
+            const buttonText = button.querySelector('.button-text');
+            const originalText = buttonText.textContent;
+            
+            // Validate email
+            if (!email) {
+                showError(form, 'Please enter your email address');
+                emailInput.focus();
+                return;
+            }
+            
+            if (!validateEmail(email)) {
+                showError(form, 'Please enter a valid email address');
+                emailInput.focus();
+                return;
+            }
+            
+            // Check for disposable email domains
+            const disposableDomains = ['tempmail', 'throwaway', 'guerrilla', '10minute'];
+            const emailDomain = email.split('@')[1].toLowerCase();
+            if (disposableDomains.some(domain => emailDomain.includes(domain))) {
+                showError(form, 'Please use a permanent email address');
+                emailInput.focus();
+                return;
+            }
+            
+            // Show loading state
+            buttonText.innerHTML = '<span class="loading"></span>';
+            button.disabled = true;
+            emailInput.disabled = true;
+            
+            // Simulate API call (replace with actual API integration later)
+            setTimeout(() => {
+                // Reset form
+                form.reset();
+                button.disabled = false;
+                emailInput.disabled = false;
+                buttonText.textContent = originalText;
+                
+                // Show success message
+                const successMsg = document.getElementById('success-message');
+                successMsg.classList.add('show');
+                
+                setTimeout(() => {
+                    successMsg.classList.remove('show');
+                }, 4000);
+            }, 1000);
+        }
+        
+        // Add shake animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                25% { transform: translateX(-10px); }
+                75% { transform: translateX(10px); }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Add real-time validation feedback
+        document.querySelectorAll('input[type="email"]').forEach(input => {
+            input.addEventListener('blur', function() {
+                if (this.value && !validateEmail(this.value)) {
+                    this.style.boxShadow = '0 0 0 3px rgba(220, 38, 38, 0.2)';
+                } else {
+                    this.style.boxShadow = '';
+                }
+            });
+            
+            input.addEventListener('input', function() {
+                this.style.boxShadow = '';
+                const existingError = this.closest('form').querySelector('.error-message');
+                if (existingError) {
+                    existingError.remove();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
