@@ -135,24 +135,6 @@ section {
     font-weight: 600;
 }
 
-.shadow-sm {
-    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-}
-
-.shadow-md {
-    box-shadow: 0 2px 8px rgba(0,0,0,0.04), 0 8px 16px rgba(0,0,0,0.06);
-}
-
-.shadow-lg {
-    box-shadow: 0 4px 12px rgba(0,0,0,0.08), 0 16px 32px rgba(0,0,0,0.12);
-}
-
-.rounded-sm { border-radius: var(--radius-sm); }
-.rounded-md { border-radius: var(--radius-md); }
-.rounded-lg { border-radius: var(--radius-lg); }
-.rounded-xl { border-radius: var(--radius-xl); }
-.rounded-full { border-radius: var(--radius-full); }
-
 /* Button Styles */
 .button, button {
     display: inline-block;
@@ -179,14 +161,6 @@ section {
 
 .button:active, button:active {
     transform: translateY(0);
-}
-
-.button-primary {
-    background: var(--primary);
-}
-
-.button-primary:hover {
-    background: var(--beem-pink);
 }
 
 /* Form Elements */
@@ -313,24 +287,6 @@ textarea::placeholder {
     margin: 0 auto;
 }
 
-/* Card Components */
-.card {
-    background: white;
-    padding: var(--space-lg);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-md);
-    transition: all 0.3s ease;
-    position: relative;
-    overflow: hidden;
-    border: 1px solid rgba(0,0,0,0.05);
-}
-
-.card:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-lg);
-    border-color: var(--beem-orange);
-}
-
 .feature {
     background: white;
     padding: var(--space-lg);
@@ -422,7 +378,7 @@ textarea::placeholder {
 }
 
 /* Hero CTA */
-.signup-form {
+.hero-cta {
     display: flex;
     gap: var(--space-sm);
     max-width: 480px;
@@ -475,13 +431,13 @@ textarea::placeholder {
         grid-template-columns: 1fr;
     }
     
-    .signup-form {
+    .hero-cta {
         flex-direction: column;
         max-width: 100%;
         gap: var(--space-sm);
     }
     
-    .signup-form .button {
+    .hero-cta .button {
         width: 100%;
     }
     
@@ -586,11 +542,6 @@ textarea::placeholder {
 .mb-lg { margin-bottom: var(--space-lg); }
 .mb-xl { margin-bottom: var(--space-xl); }
 
-.p-sm { padding: var(--space-sm); }
-.p-md { padding: var(--space-md); }
-.p-lg { padding: var(--space-lg); }
-.p-xl { padding: var(--space-xl); }
-
 /* Text Utilities */
 .text-sm { font-size: var(--text-sm); }
 .text-base { font-size: var(--text-base); }
@@ -601,9 +552,4 @@ textarea::placeholder {
 .text-gray { color: var(--gray-600); }
 .text-light { color: var(--gray-400); }
 .text-white { color: white; }
-
-.font-normal { font-weight: 400; }
-.font-medium { font-weight: 500; }
-.font-semibold { font-weight: 600; }
-.font-bold { font-weight: 700; }
-.font-extrabold { font-weight: 800; }
+.text-white-90 { color: rgba(255,255,255,0.9); }
