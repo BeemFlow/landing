@@ -267,36 +267,31 @@ textarea::placeholder {
 }
 
 /* Image Styles */
+.beembeem-float {
+    display: block;
+    object-fit: contain;
+    animation: gentle-float 3s ease-in-out infinite;
+}
+
 .beembeem-hero {
     width: 320px;
     height: 320px;
     margin: 0 auto var(--space-lg);
     filter: drop-shadow(0 20px 40px rgba(0,0,0,0.15));
-    object-fit: contain;
 }
 
 .beembeem-divider {
-    display: block;
     width: 160px;
     height: 160px;
     margin: 0 auto var(--space-lg);
     filter: drop-shadow(0 10px 20px rgba(0,0,0,0.1));
-    animation: gentle-float 3s ease-in-out infinite;
-    object-fit: contain;
 }
 
 .beembeem-footer {
-    display: block;
     width: 200px;
     height: 200px;
     margin: var(--space-lg) auto 0;
     filter: drop-shadow(0 15px 30px rgba(0,0,0,0.2));
-    transition: transform 0.3s ease;
-    object-fit: contain;
-}
-
-.beembeem-footer:hover {
-    transform: scale(1.05) rotate(5deg);
 }
 
 /* Grid Layouts */
@@ -426,7 +421,7 @@ textarea::placeholder {
     color: white;
 }
 
-/* Form Layouts */
+/* Hero CTA */
 .signup-form {
     display: flex;
     gap: var(--space-sm);
@@ -435,38 +430,16 @@ textarea::placeholder {
     justify-content: center;
 }
 
-/* Success Message */
-.success-message {
-    position: fixed;
-    bottom: var(--space-lg);
-    left: 50%;
-    transform: translateX(-50%) translateY(100px);
-    background: var(--beem-purple);
-    color: white;
-    padding: var(--space-sm) var(--space-lg);
-    border-radius: var(--radius-full);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-    font-weight: 500;
-    opacity: 0;
-    transition: all 0.3s ease;
-    z-index: 1000;
+/* Airtable Embed */
+.airtable-embed {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: var(--radius-md);
+    max-width: 600px;
+    margin: 0 auto;
+    display: block;
 }
 
-.success-message.show {
-    transform: translateX(-50%) translateY(0);
-    opacity: 1;
-}
-
-/* Loading State */
-.loading {
-    display: inline-block;
-    width: 20px;
-    height: 20px;
-    border: 3px solid rgba(255,255,255,0.3);
-    border-radius: 50%;
-    border-top-color: white;
-    animation: spin 1s ease-in-out infinite;
-}
 
 /* Animations */
 @keyframes gentle-float {
@@ -474,15 +447,6 @@ textarea::placeholder {
     50% { transform: translateY(-5px); }
 }
 
-@keyframes spin {
-    to { transform: rotate(360deg); }
-}
-
-@keyframes shake {
-    0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-10px); }
-    75% { transform: translateX(10px); }
-}
 
 /* Responsive Design */
 @media (max-width: 1024px) {
@@ -517,15 +481,8 @@ textarea::placeholder {
         gap: var(--space-sm);
     }
     
-    .signup-form input {
-        padding: 16px 24px;
-        font-size: 16px; /* Prevents zoom on iOS */
+    .signup-form .button {
         width: 100%;
-    }
-    
-    .signup-form button {
-        width: 100%;
-        padding: 16px 24px;
     }
     
     section {
