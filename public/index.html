@@ -187,6 +187,7 @@
             gap: var(--space-sm);
             max-width: 480px;
             margin: 0 auto;
+            justify-content: center;
         }
         
         .signup-form input {
@@ -210,7 +211,8 @@
             color: var(--gray-400);
         }
         
-        .signup-form button {
+        .signup-form button,
+        .signup-form .button {
             padding: 16px 32px;
             border: none;
             border-radius: var(--radius-full);
@@ -221,15 +223,20 @@
             cursor: pointer;
             transition: all 0.2s ease;
             white-space: nowrap;
+            text-decoration: none;
+            display: inline-block;
         }
         
-        .signup-form button:hover {
+        .signup-form button:hover,
+        .signup-form .button:hover {
             transform: translateY(-2px);
             box-shadow: 0 8px 20px rgba(0,0,0,0.2);
             background: #27272a;
+            border-bottom: none;
         }
         
-        .signup-form button:active {
+        .signup-form button:active,
+        .signup-form .button:active {
             transform: translateY(0);
         }
         
@@ -656,12 +663,11 @@
                 <h1>Hi, I'm BeemBeem</h1>
                 <p>I make optimizing and buying a small business as easy as getting a job.</p>
                 
-                <form class="signup-form" onsubmit="handleSignup(event)" aria-label="Get early access">
-                    <input type="email" placeholder="Enter your email" required aria-label="Email address">
-                    <button type="submit">
+                <div class="signup-form">
+                    <a href="#signup" class="button">
                         <span class="button-text">Join the movement</span>
-                    </button>
-                </form>
+                    </a>
+                </div>
             </div>
         </div>
     </section>
@@ -752,19 +758,14 @@
     </section>
 
     <!-- Final CTA -->
-    <section class="final-cta" aria-labelledby="cta-heading">
+    <section class="final-cta" id="signup" aria-labelledby="cta-heading">
         <div class="container">
             <h2 id="cta-heading">Ready to participate?</h2>
             <p style="color: rgba(255,255,255,0.9); font-size: var(--text-lg); margin-bottom: var(--space-xl);">Whether you're an aspiring or retiring business owner, we'll help you connect to the right people.<br/><br/>Regardless of your background or current skills, these opportunities are for everyone.<br/>Let's help each other connect the dots.</p>
             
-            <form class="signup-form" onsubmit="handleSignup(event)" aria-label="Join early access">
-                <input type="email" placeholder="Your email" required aria-label="Email address">
-                <button type="submit">
-                    <span class="button-text">Let's go!</span>
-                </button>
-            </form>
+            <iframe class="airtable-embed" src="https://airtable.com/embed/appB3N00SKnbRSKFm/pagU0J1lB49f3VuO6/form" frameborder="0" onmousewheel="" width="100%" height="533" style="background: transparent; border: 1px solid #ccc; border-radius: 12px; max-width: 600px; margin: 0 auto; display: block;"></iframe>
             
-            <img src="/img/beembeem_orb.png" alt="BeemBeem" class="beembeem-footer" width="140" height="140">
+            <img src="/img/beembeem_orb.png" alt="BeemBeem" class="beembeem-footer" width="140" height="140" style="display: block; margin: 40px auto 0;">
         </div>
     </section>
     </main>
