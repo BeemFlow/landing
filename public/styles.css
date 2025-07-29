@@ -3,7 +3,7 @@
     --beem-yellow: #fbbf24;
     --beem-orange: #fb923c;
     --beem-pink: #f472b6;
-    --beem-purple: #c084fc;
+    --beem-purple: #9333ea;
     --beem-indigo: #818cf8;
     
     /* Semantic Colors */
@@ -13,7 +13,7 @@
     --dark: #18181b;
     --light: #fafafa;
     --gray-600: #52525b;
-    --gray-400: #a1a1aa;
+    --gray-400: #71717a;
     --white: #ffffff;
     
     /* Spacing System */
@@ -192,7 +192,7 @@ textarea:focus {
 
 input::placeholder,
 textarea::placeholder {
-    color: var(--gray-400);
+    color: var(--gray-600);
 }
 
 /* Hero Section */
