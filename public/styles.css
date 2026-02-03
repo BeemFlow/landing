@@ -103,6 +103,7 @@ a {
     font-weight: 500;
     transition: all 0.2s ease;
     border-bottom: 1px solid transparent;
+    cursor: pointer;
 }
 
 a:hover {
@@ -296,6 +297,7 @@ textarea::placeholder {
     position: relative;
     overflow: hidden;
     border: 1px solid rgba(0,0,0,0.05);
+    cursor: pointer;
 }
 
 .feature:hover {
@@ -323,6 +325,7 @@ textarea::placeholder {
     border-radius: var(--radius-lg);
     box-shadow: 0 2px 8px rgba(0,0,0,0.04);
     transition: transform 0.2s ease;
+    cursor: pointer;
 }
 
 .stat:hover {
